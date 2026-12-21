@@ -95,48 +95,83 @@ def get(host,path):
             return (r.status,data)
     except urllib.error.HTTPError as e:return (e.code,b"")
     except (urllib.error.URLError,TimeoutError,OSError): return ("unreachable",b"")
+def coverage_code(used, posts, partial):
+    statuses = [used.get("rss"), used.get("api")]
+    if any(s in HOLD for s in statuses):
+        return "restricted"
+    if not any(s in (200, 204) for s in statuses):
+        return "unavailable"
+    if partial:
+        return "readable_partial"
+    return "readable_with_items" if posts else "readable_no_eligible_items"
+
 def collect(h,lo,hi,mode,transport):
     if not HN.fullmatch(h): raise ValueError("bad_handle")
     count=50 if mode=="daily" else 25
+    detail={}
+    def inspect(name, status, seen, reasons=()):
+        detail[name]={"status":status, "entries_observed":seen, "coverage_notes":list(dict.fromkeys(reasons))}
+        return detail[name]
     def api():
         feed=f"/2/profile/{h}/statuses?count={count}"+(f"&since={int(lo.timestamp())-1}" if mode=="daily" else "")
-        results=[]; cursor=None; seen=set()
-        for page in range(3 if mode=="daily" else 1):
+        rows=[]; cursor=None; cursors=set(); total=0
+        for _ in range(3 if mode=="daily" else 1):
             qs=feed+(f"&cursor={urllib.parse.quote(cursor,safe='')}" if cursor else "")
-            status,pay=get(API_HOST,qs)
-            if status==204:return status,results,False,None
-            if status!=200:return status,results,bool(results),status if results else None
+            s,payload=get(API_HOST,qs)
+            if s==204:
+                return inspect("api",204,total),rows
+            if s!=200:
+                return inspect("api",s,total,["interrupted"] if total else []),rows
             try:
-                d=json.loads(pay)
-                results+=api_items(d,h,lo,hi)
+                d=json.loads(payload)
+                rows.extend(api_items(d,h,lo,hi))
                 entries=d["results"]
-                next_cursor=(d.get("cursor") or {}).get("bottom")
-                ord_dates=[date(o.get("created_timestamp") or o.get("created_at")) for o in entries if isinstance(o,dict)]
-                crossed=any(x and x<lo for x in ord_dates)
-                if mode=="audit" or not entries or crossed or not next_cursor:return 200,results,False,None
-                if not isinstance(next_cursor,str) or len(next_cursor)>2048 or next_cursor in seen:return 200,results,True,"cursor"
-                seen.add(next_cursor);cursor=next_cursor
-            except (ValueError,TypeError,AttributeError,UnicodeError):return "schema",results,bool(results),None
-        return 200,results,True,"page_cap"
+                total+=len(entries)
+                cursor_block=d.get("cursor")
+                if cursor_block is not None and not isinstance(cursor_block,dict):
+                    return inspect("api",200,total,["invalid_cursor"]),rows
+                nxt=(cursor_block or {}).get("bottom")
+                if not nxt:return inspect("api",200,total),rows
+                if mode=="audit":return inspect("api",200,total,["audit_single_page"]),rows
+                if not isinstance(nxt,str) or len(nxt)>2048 or nxt in cursors:
+                    return inspect("api",200,total,["invalid_or_repeated_cursor"]),rows
+                # Provider timestamps can be out of order. Do not stop when one old post appears.
+                cursors.add(nxt);cursor=nxt
+            except (ValueError,TypeError,AttributeError,UnicodeError):
+                return inspect("api","schema",total,["interrupted"] if total else []),rows
+        return inspect("api",200,total,["page_cap"]),rows
     def rss():
-        count_rss=90 if mode=="daily" else 25
-        status,pay=get(RSS_HOST,f"/{h}/feed.xml?count={count_rss}&safe=1")
-        if status!=200:return status,[],False
+        limit=90 if mode=="daily" else 25
+        s,payload=get(RSS_HOST,f"/{h}/feed.xml?count={limit}&safe=1")
+        if s!=200:return inspect("rss",s,0),[]
         try:
-            rr=rss_items(pay,h,lo,hi)
-            entries=ET.fromstring(pay).findall("channel/item")
+            rows=rss_items(payload,h,lo,hi)
+            entries=ET.fromstring(payload).findall("channel/item")
             dates=[date(d.findtext("pubDate")) for d in entries]
-            return 200,rr,len(entries)>=count_rss and not any(d and d<lo for d in dates)
-        except (ValueError,TypeError,ET.ParseError,UnicodeError):return "schema",[],False
+            reasons=["rss_window_boundary_unproven"] if entries and not any(x and x<lo for x in dates) else []
+            if len(entries)>=limit:
+                reasons.append("rss_item_cap")
+            return inspect("rss",200,len(entries),reasons),rows
+        except (ValueError,TypeError,ET.ParseError,UnicodeError):
+            return inspect("rss","schema",0),[]
     retryable=("unreachable","schema",500,502,503,504)
-    # Policy denials/rate limits are a stop signal; only ordinary upstream failures permit a documented alternate format.
-    if transport=="rss-first":
-        b,br,pr=rss()
-        a,ar,pa,why=api() if b in retryable else (None,[],False,None)
+    def try_other(d):
+        return d["status"] not in HOLD and (d["status"] in retryable or d["status"]==200 and bool(d["coverage_notes"]))
+    if transport in ("rss-first","rss"):
+        r,rrows=rss(); a,arows=api() if transport=="rss-first" and try_other(r) else ({},[])
     else:
-        a,ar,pa,why=api() if transport!="rss" else (None,[],False,None)
-        b,br,pr=rss() if transport=="rss" or (transport=="auto" and a in retryable) else (None,[],False)
-    return dict(handle=h,api=a,rss=b,partial=pa or pr,boundary=why,posts=list({p["id"]:p for p in [*br,*ar]}.values()))
+        a,arows=api();r,rrows=rss() if transport=="auto" and try_other(a) else ({},[])
+    used={k:d.get("status") for k,d in (("api",a),("rss",r))}
+    posts=list({p["id"]:p for p in [*rrows,*arows]}.values())
+    readable=any(s in (200,204) for s in used.values()) or bool(posts)
+    # Prefer an exhausted API timeline as stronger evidence than a bounded RSS snapshot.
+    exhausted_api=a.get("status") in (200,204) and not a.get("coverage_notes")
+    partial=(readable and not exhausted_api and any(d["coverage_notes"] for d in detail.values()))
+    reasons=list(dict.fromkeys(reason for d in detail.values() for reason in d["coverage_notes"]))
+    code=coverage_code(used,posts,partial)
+    if code=="unavailable" and readable:code="readable_partial"
+    return dict(handle=h,**used,readable=readable,partial=partial,boundary=",".join(reasons) or None,
+                coverage=code,transport_checks=detail,posts=posts)
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("sources",type=Path);p.add_argument("output",type=Path)
@@ -159,8 +194,11 @@ def main():
             if any(r["api"] in HOLD or r["rss"] in HOLD for r in out[-3:]):break
             if i+3<len(hs):time.sleep(.45)
     items={p["id"]:p for source in out for p in source["posts"]}
-    count_good=sum(r["api"] in (200,204) or r["rss"]==200 for r in out)
-    artifact=dict(mode=args.mode,from_utc=lo.isoformat(),to_utc=hi.isoformat(),listed=len(hs),attempted=len(out),available=count_good,not_run=len(hs)-len(out),partial=[r["handle"] for r in out if r["partial"]],failures=[{k:v for k,v in r.items() if k!="posts"} for r in out if not(r["api"] in (200,204) or r["rss"]==200)],source_checks=[{**{k:v for k,v in r.items() if k!="posts"},"kept":len(r["posts"])} for r in out],items=sorted(items.values(),key=lambda p:p["utc"],reverse=True))
+    count_good=sum(r["readable"] for r in out)
+    counts={}
+    for r in out: counts[r["coverage"]]=counts.get(r["coverage"],0)+1
+    counts["not_attempted"]=len(hs)-len(out)
+    artifact=dict(schema=2,coverage_counts=counts,mode=args.mode,from_utc=lo.isoformat(),to_utc=hi.isoformat(),listed=len(hs),attempted=len(out),available=count_good,not_run=len(hs)-len(out),partial=[r["handle"] for r in out if r["partial"]],failures=[{k:v for k,v in r.items() if k!="posts"} for r in out if r["coverage"] in ("unavailable","restricted")],source_checks=[{**{k:v for k,v in r.items() if k!="posts"},"kept":len(r["posts"])} for r in out],items=sorted(items.values(),key=lambda p:p["utc"],reverse=True))
     args.output.write_text(json.dumps(artifact,ensure_ascii=False,indent=2))
     print(json.dumps({**{k:v for k,v in artifact.items() if k not in ("items","source_checks")},"items":len(items)},ensure_ascii=False))
 if __name__=="__main__":main()
