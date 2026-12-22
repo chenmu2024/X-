@@ -506,24 +506,30 @@
     {
       "handle": "Una",
       "category": "网页体验、前端与设计",
-      "identity": "https://una.im/about",
+      "identity": "https://una.im/",
       "focus": "设计系统和 CSS 组件",
       "profile": "https://x.com/Una",
       "rss": "https://fxtwitter.com/Una/feed.xml?count=90&safe=1",
       "api": "https://api.fxtwitter.com/2/profile/Una/statuses",
-      "status": "待核验近期原帖",
-      "verified_utc": "2026-12-21T23:37:00Z"
+      "status": "近30天有原帖证据；不等于日常时间线稳定",
+      "verified_utc": "2026-12-21T23:37:00Z",
+      "last_verified_original_post": "https://x.com/Una/status/2135087484791099754",
+      "last_verified_orig_date": "2026-12-21T18:58:19.000Z",
+      "transport": "FxTwitter v2 公开单帖 HTTP 200、作者及 ID 一致"
     },
     {
       "handle": "addyosmani",
       "category": "网页体验、前端与设计",
-      "identity": "https://addyosmani.com/",
+      "identity": "https://addyosmani.com/press/",
       "focus": "性能、架构与学习方法",
       "profile": "https://x.com/addyosmani",
       "rss": "https://fxtwitter.com/addyosmani/feed.xml?count=90&safe=1",
       "api": "https://api.fxtwitter.com/2/profile/addyosmani/statuses",
-      "status": "待核验近期原帖",
-      "verified_utc": "2026-12-21T23:37:00Z"
+      "status": "近30天有原帖证据；不等于日常时间线稳定",
+      "verified_utc": "2026-12-21T23:37:00Z",
+      "last_verified_original_post": "https://x.com/addyosmani/status/2135098444289307101",
+      "last_verified_orig_date": "2026-12-21T19:41:51.000Z",
+      "transport": "FxTwitter v2 公开单帖 HTTP 200、作者及 ID 一致"
     },
     {
       "handle": "joshwcomeau",
@@ -778,16 +784,16 @@
     },
     {
       "handle": "jamesclear",
-      "identity": "https://jamesclear.com/about",
+      "identity": "https://jamesclear.com/",
       "focus": "James Clear；习惯和读书公众号；优先方法而非励志摘抄",
-      "last_verified_original_post": null,
-      "last_verified_orig_date": null,
-      "transport": "该账号本轮未取得可验证近期 API/RSS 内容，未通过激活",
+      "last_verified_original_post": "https://x.com/JamesClear/status/2135006645281530032",
+      "last_verified_orig_date": "2026-12-21T13:37:05.000Z",
+      "transport": "FxTwitter v2 公开单帖 HTTP 200、作者及 ID 一致",
       "api": "https://api.fxtwitter.com/2/profile/jamesclear/statuses",
       "rss": "https://fxtwitter.com/jamesclear/feed.xml?count=90&safe=1",
       "category": "创作与学习：写作、视频、教学与研究方法",
       "profile": "https://x.com/jamesclear",
-      "status": "待核验近期原帖",
+      "status": "近30天有原帖证据；不等于日常时间线稳定",
       "verified_utc": "2026-12-21T23:37:00Z"
     },
     {
