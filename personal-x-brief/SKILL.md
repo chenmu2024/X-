@@ -22,3 +22,17 @@ Use the six public source categories. Prioritize practical AI, independent devel
 ## v1.1 coverage rules
 
 Use the collector's schema-2 `coverage_counts` and `source_checks`. Distinguish readable with eligible posts, readable without eligible posts, readable but partial, unavailable, restricted, and not attempted. “No eligible posts observed” never means “the account did not post.” Without a full timeline, report the limit. If readable coverage is below 70%, label the digest **覆盖有限**; 70% is a reporting convention, not a factual representativeness guarantee. Do not infer that a subject is absent from X. After 401/403/429, do not switch format for that request; stop after the in-flight batch. Seven-day and monthly reports must show how many days produced evidence and distinguish missing coverage from trends. Never publish raw payloads.
+
+## Runbook for the maintained repository
+
+1. Run the public X collector with a timezone-aware cutoff. Use the optional official publisher helper only when X coverage is limited or a key topic has no verified item. Keep the channels separate in coverage statistics; publisher RSS is not X and never a way to cross access restrictions.
+2. Run `scripts/group_events.py` on both outputs before editorial review. It merges verified primary links and exact post IDs. If X and a publisher announce the same thing without a shared canonical link, use a private reviewed mapping only after confirming both exact originals. Do not merge by similar titles. Keep raw results and mapping outside this public repo.
+3. Before delivery use `scripts/delivery_guard.py` with private, issue-date-specific state. Existing verified receipts mean skip that channel. Before first delivery claim the channel with a private attempt marker and save the accepted result. A timeout or unknown receipt is not permission to retry. Do not let one uncertain channel hold the others. GitHub and private Docs archives are individually verified.
+4. On Beijing Sunday or the first of the month use `scripts/review_windows.py` to count the prior 7 or 30 completed 08:00 issues, marking missing, coverage-only and usable evidence separately. Both sections may be included in one issue. No backfill from silence. Use `scripts/feedback_weights.py` only for verified reader feedback, keep it private, and never infer numerical votes from clicks or ordinary category preferences.
+5. Keep private state, account details, raw X payloads and reading feedback out of Git. Use separate dated public archives with evidence and coverage. No duplicate posts from a rerun and no unverified claim that every profile is covered.
+
+From the repository root, run the deterministic regression suite without accessing X or sending anything:
+
+```sh
+python3 -m unittest discover -s personal-x-brief/scripts -p 'test_*.py' -v
+```
