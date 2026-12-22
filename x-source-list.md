@@ -65,12 +65,12 @@
 ## 网页体验、前端与设计
 
 - [@ChromiumDev](https://x.com/ChromiumDev)｜Chrome 平台与可用性｜[已见原帖 2026-12-08](https://x.com/ChromiumDev/status/2130313773005058117)｜[RSS](https://fxtwitter.com/ChromiumDev/feed.xml?count=90&safe=1)
+- [@Una](https://x.com/Una)｜设计系统和 CSS 组件｜[已见原帖 2026-12-21](https://x.com/Una/status/2135087484791099754)｜[RSS](https://fxtwitter.com/Una/feed.xml?count=90&safe=1)
+- [@addyosmani](https://x.com/addyosmani)｜性能、架构与学习方法｜[已见原帖 2026-12-21](https://x.com/addyosmani/status/2135098444289307101)｜[RSS](https://fxtwitter.com/addyosmani/feed.xml?count=90&safe=1)
 - [@ChromeDevTools](https://x.com/ChromeDevTools)｜网站排查、真机方向｜近期原帖待核验｜[RSS](https://fxtwitter.com/ChromeDevTools/feed.xml?count=90&safe=1)
 - [@webdotdev](https://x.com/webdotdev)｜跨浏览器问题和性能｜近期原帖待核验｜[RSS](https://fxtwitter.com/webdotdev/feed.xml?count=90&safe=1)
 - [@smashingmag](https://x.com/smashingmag)｜交互设计、可访问性｜近期原帖待核验｜[RSS](https://fxtwitter.com/smashingmag/feed.xml?count=90&safe=1)
 - [@bramus](https://x.com/bramus)｜现代 CSS 原始实例｜近期原帖待核验｜[RSS](https://fxtwitter.com/bramus/feed.xml?count=90&safe=1)
-- [@Una](https://x.com/Una)｜设计系统和 CSS 组件｜近期原帖待核验｜[RSS](https://fxtwitter.com/Una/feed.xml?count=90&safe=1)
-- [@addyosmani](https://x.com/addyosmani)｜性能、架构与学习方法｜近期原帖待核验｜[RSS](https://fxtwitter.com/addyosmani/feed.xml?count=90&safe=1)
 - [@joshwcomeau](https://x.com/joshwcomeau)｜可读交互与教程｜近期原帖待核验｜[RSS](https://fxtwitter.com/joshwcomeau/feed.xml?count=90&safe=1)
 - [@SaraSoueidan](https://x.com/SaraSoueidan)｜可访问性和 SVG｜近期原帖待核验｜[RSS](https://fxtwitter.com/SaraSoueidan/feed.xml?count=90&safe=1)
 - [@MDNWebDocs](https://x.com/MDNWebDocs)｜平台文档和标准｜近期原帖待核验｜[RSS](https://fxtwitter.com/MDNWebDocs/feed.xml?count=90&safe=1)
@@ -94,10 +94,10 @@
 ## 创作与学习：写作、视频、教学与研究方法
 
 - [@emollick](https://x.com/emollick)｜Ethan Mollick；AI 教学与真实工作流，优先带实验/原文｜[已见原帖 2026-12-14](https://x.com/emollick/status/2132310765893759469)｜[RSS](https://fxtwitter.com/emollick/feed.xml?count=90&safe=1)
+- [@jamesclear](https://x.com/jamesclear)｜James Clear；习惯和读书公众号；优先方法而非励志摘抄｜[已见原帖 2026-12-21](https://x.com/JamesClear/status/2135006645281530032)｜[RSS](https://fxtwitter.com/jamesclear/feed.xml?count=90&safe=1)
 - [@aliabdaal](https://x.com/aliabdaal)｜Ali Abdaal；视频流程、脚本表达；排除课程推销｜近期原帖待核验｜[RSS](https://fxtwitter.com/aliabdaal/feed.xml?count=90&safe=1)
 - [@fortelabs](https://x.com/fortelabs)｜Tiago Forte/Forte Labs；知识管理；官网较早提及，须查当前实际账号｜近期原帖待核验｜[RSS](https://fxtwitter.com/fortelabs/feed.xml?count=90&safe=1)
 - [@austinkleon](https://x.com/austinkleon)｜Austin Kleon；选题、创作习惯、视觉笔记｜近期原帖待核验｜[RSS](https://fxtwitter.com/austinkleon/feed.xml?count=90&safe=1)
-- [@jamesclear](https://x.com/jamesclear)｜James Clear；习惯和读书公众号；优先方法而非励志摘抄｜近期原帖待核验｜[RSS](https://fxtwitter.com/jamesclear/feed.xml?count=90&safe=1)
 - [@3blue1brown](https://x.com/3blue1brown)｜Grant Sanderson；可视化讲解和数学教育；与工具站图解相关｜近期原帖待核验｜[RSS](https://fxtwitter.com/3blue1brown/feed.xml?count=90&safe=1)
 - [@brainpicker](https://x.com/brainpicker)｜Maria Popova；读书、人文随笔、长期学习｜近期原帖待核验｜[RSS](https://fxtwitter.com/brainpicker/feed.xml?count=90&safe=1)
 - [@david_perell](https://x.com/david_perell)｜David Perell；写作、访谈、播客；排除销售｜近期原帖待核验｜[RSS](https://fxtwitter.com/david_perell/feed.xml?count=90&safe=1)
