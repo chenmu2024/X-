@@ -8,6 +8,8 @@ import xml.etree.ElementTree as ET
 from collector import UTC, date, NoRedirect
 
 PUBLISHERS = (
+    ("ahrefs_blog", "https://ahrefs.com/blog/feed/", "ahrefs.com", "/blog/"),
+    ("buttondown_blog", "https://buttondown.com/rss/blog.xml", "buttondown.com", "/blog/"),
     ("chrome_developers", "https://developer.chrome.com/static/blog/feed.xml", "developer.chrome.com", "/blog/"),
     ("web_dev", "https://web.dev/static/blog/feed.xml", "web.dev", "/blog/"),
     ("cloudflare_blog", "https://blog.cloudflare.com/rss/", "blog.cloudflare.com", "/"),
